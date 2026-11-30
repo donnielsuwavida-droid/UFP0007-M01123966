@@ -1,38 +1,36 @@
 # UFP0007-M01123966
 
-# I chose Option B (lab equipment loans) 
+# Option B – Lab Equipment Loans
 
-# Project overview 
-For my UKFP Python prooject I chose option B -Lab Equipment Loan
+# Project Overview
 
-The aim of this project is to create a simple system that allows students to borrow and return lab equipment.It will also keep track of how much equipment is available.
+For my UKFP Python project, I chose Option B – Lab Equipment Loans.
 
-# Project Development 
-Stage 1-Project Setup
+The aim of this project is to create a simple system that allows students to borrow and return lab equipment. It will also keep track of how much equipment is available.
 
--Create a private Github repository
--Add a README file
--Create the main.py Python file
--Start planning how the loan system should work
+# Project Development
 
-# Planning the program
-Stage 2-Planning the program
+# Stage 1 – Project Setup
 
--Decide what equipment the system should include
--Plan a menu fpr the user 
--Decide to include the options to view,borrow and return equipment
+- Created a private GitHub repository.
+- Added a README file.
+- Created the main.py Python file.
+- Started planning how the loan system should work.
 
-# First Version
+# Stage 2 – Planning the Program
 
--Created a dictionary to store equipment and quantities for record keeping
+- Decided what equipment the system should include.
+- Planned a menu for the user.
+- Decided to include options to view, borrow and return equipment.
+- Planned to use object-oriented programming.
+- Created three classes:
+  - Equipment (parent class).
+  - Laptop (child class).
+  - ArduinoKit (child class).
 
--Added a function to display available equipment
+# Stage 3 – First Version
 
--Add an extension that shows what equipment has been borrowed 
-
-# Borrowing equipment
--Added a function to borrow equipment
--Asked student to enter their names
--Checked if equipment was available
--Reduce quantity of borrowing
--Added borrowed equipment to the loans list
+- Created a system to store equipment and quantities.
+- Added a function to display available equipment.
+- Added an extension that shows what equipment has been borrowed.
+- Used classes to organise equipment information.

@@ -1,23 +1,37 @@
+
+# Equipment dictionary
 equipment = {
-    "Microscope" : 5,
-    "Beaker" : 20,
-    "Flask" : 15,
-    "thermometer" : 8
+    "Laptop": 10,
+    "Arduino Kit": 12,
+    "Keyboard": 8,
+    "Mouse": 15,
+    "Monitor": 10,
+    "Headphones": 12
 }
 
-def show_equipment ():
+# List for borrowed equipment
+loans = []
+
+
+# Show available equipment
+def show_equipment():
+    print("\nAvailable Computer Lab Equipment")
+
     for item in equipment:
-        print( item,"-",equipment[item], "available")
-def borrow_equipment():
-    student= input("Enter student name: ")
-    item = input("Enter equipment name: ").lower()
+        print(item, "-", equipment[item], "available")
 
-    for name in equipment
-        if name.lower() == item:
-            if equipment[name] > 0:
-                equipment[name]-= 1
-                loans.append([student,name])
 
-Output ("Equipment borrowed succesfully:")
-    
+# Show borrowed equipment
+def show_loans():
+    print("\nBorrowed Equipment")
 
+    for loan in loans:
+        print(loan)
+
+    if len(loans) == 0:
+        print("No equipment borrowed")
+
+
+# Test the functions
+show_equipment()
+show_loans()
