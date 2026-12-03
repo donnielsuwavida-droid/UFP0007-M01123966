@@ -1,24 +1,20 @@
-
-# Parent class
 class Equipment:
-
     def __init__(self, name, quantity):
         self.name = name
         self.quantity = quantity
         self.available = quantity
 
-    # Show equipment
     def show_equipment(self):
-        print(self.name, "-", self.available, "available")
+        print(f"{self.name} - {self.available}/{self.quantity} available")
 
-    # Borrow equipment
     def borrow(self):
         if self.available > 0:
-            self.available = self.available - 1
+            self.available -= 1
             return True
-        else:
-            return False
+        return False
 
-    # Return equipment
     def return_item(self):
-        self.available = self.available + 1
+        if self.available < self.quantity:
+            self.available += 1
+            return True
+        return False
