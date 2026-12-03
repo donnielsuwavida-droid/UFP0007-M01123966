@@ -58,24 +58,3 @@ The aim of this project is to create a simple system that allows students to bor
 
 - Added borrowed equipment to the loans list.
 
-# Stage 6 – Returning Equipment
-
-- Added a function to return equipment.
-
-- Asked students to enter their names.
-
-- Checked if the student had borrowed the equipment.
-
-- Increased the available quantity when equipment was returned.
-
-- Removed the returned equipment from the loans list.
-
-# How to Run the Program
-
-- Open the project in Visual Studio Code.
-
-- Open the main.py file.
-
-- Run the program using Python.
-
-- Follow the instructions displayed in the terminal.
