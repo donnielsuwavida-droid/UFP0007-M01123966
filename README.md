@@ -60,3 +60,7 @@ The aim of this project is to create a simple system that allows students to bor
 
 # Stage 6 – Testing and Debugging
 - Testing for any bugs and errors
+test1	Borrow a laptop,quantity decreases from 10 to 9	Pass
+Test 2	Enter invalid equipment,displays"Equipment not found"	Pass
+Test 3	Borrow equipment that is out of stock,display a not in stock message pass
+Test 4	Display borrowed equipment,shows the student's name and the borrowed item pass
