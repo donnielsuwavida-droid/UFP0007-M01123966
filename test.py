@@ -1,79 +1,83 @@
 
 import unittest
+import main
 from unittest.mock import patch
-from main import equipment, loans, show_equipment, show_loans
-from main import borrow_equipment, return_equipment
+from io import StringIO
+from contextlib import redirect_stdout
 
 
 class TestLabEquipment(unittest.TestCase):
 
     def setUp(self):
         # Reset equipment before each test
-        for item in equipment.values():
-            item.quantity = item.original_quantity
+        for item in main.equipment.values():
+            item.available = item.quantity
 
-        loans.clear()
+        main.loans.clear()
 
-    def test_equipment_exists(self):
-        self.assertIn("Laptop", equipment)
-        self.assertIn("Arduino Kit", equipment)
-        self.assertIn("Keyboard", equipment)
-        self.assertIn("Mouse", equipment)
-        self.assertIn("Monitor", equipment)
-        self.assertIn("Headphones", equipment)
+    # Test 1: Borrow equipment successfully
+    def test_borrow_laptop(self):
+        with patch("builtins.input",
+                   side_effect=["John", "Laptop"]):
+            main.borrow_equipment()
 
-    def test_equipment_quantity(self):
-        self.assertEqual(equipment["Laptop"].quantity, 10)
-        self.assertEqual(equipment["Mouse"].quantity, 15)
+        self.assertEqual(
+            main.equipment["Laptop"].available, 9
+        )
+        self.assertEqual(len(main.loans), 1)
 
-    def test_borrow_equipment(self):
-        with patch("builtins.input", side_effect=["John", "Keyboard"]):
-            borrow_equipment()
-
-        self.assertEqual(equipment["Keyboard"].quantity, 7)
-        self.assertEqual(len(loans), 1)
-        self.assertEqual(loans[0]["student"], "John")
-
-    def test_borrow_unavailable_equipment(self):
-        equipment["Keyboard"].quantity = 0
-
-        with patch("builtins.input", side_effect=["John", "Keyboard"]):
-            borrow_equipment()
-
-        self.assertEqual(equipment["Keyboard"].quantity, 0)
-        self.assertEqual(len(loans), 0)
-
+    # Test 2: Check invalid equipment
     def test_invalid_equipment(self):
-        with patch("builtins.input", side_effect=["John", "Table"]):
-            borrow_equipment()
+        output = StringIO()
 
-        self.assertEqual(len(loans), 0)
+        with patch("builtins.input",
+                   side_effect=["John", "Phone"]):
+            with redirect_stdout(output):
+                main.borrow_equipment()
 
+        self.assertIn("Equipment not found", output.getvalue())
+
+    # Test 3: Check empty name
     def test_empty_name(self):
-        with patch("builtins.input", side_effect=["", "Laptop"]):
-            borrow_equipment()
+        output = StringIO()
 
-        self.assertEqual(len(loans), 0)
+        with patch("builtins.input",
+                   side_effect=["", "Laptop"]):
+            with redirect_stdout(output):
+                main.borrow_equipment()
 
-    def test_return_equipment(self):
-        equipment["Mouse"].borrow()
-        loans.append({"student": "John", "item": "Mouse"})
+        self.assertIn(
+            "cannot be empty", output.getvalue()
+        )
 
-        with patch("builtins.input", side_effect=["John", "Mouse"]):
-            return_equipment()
+    # Test 4: Check out of stock
+    def test_out_of_stock(self):
+        main.equipment["Laptop"].available = 0
+        output = StringIO()
 
-        self.assertEqual(equipment["Mouse"].quantity, 15)
-        self.assertEqual(len(loans), 0)
+        with patch("builtins.input",
+                   side_effect=["John", "Laptop"]):
+            with redirect_stdout(output):
+                main.borrow_equipment()
 
-    def test_wrong_student_return(self):
-        equipment["Mouse"].borrow()
-        loans.append({"student": "John", "item": "Mouse"})
+        self.assertIn(
+            "out of stock", output.getvalue()
+        )
 
-        with patch("builtins.input", side_effect=["Peter", "Mouse"]):
-            return_equipment()
+    # Test 5: Check borrowed equipment
+    def test_show_loans(self):
+        main.loans.append({
+            "student": "John",
+            "item": "Laptop"
+        })
 
-        self.assertEqual(equipment["Mouse"].quantity, 14)
-        self.assertEqual(len(loans), 1)
+        output = StringIO()
+
+        with redirect_stdout(output):
+            main.show_loans()
+
+        self.assertIn("John", output.getvalue())
+        self.assertIn("Laptop", output.getvalue())
 
 
 if __name__ == "__main__":

@@ -58,3 +58,5 @@ The aim of this project is to create a simple system that allows students to bor
 
 - Added borrowed equipment to the loans list.
 
+# Stage 6 – Testing and Debugging
+- Testing for any bugs and errors
